@@ -1,4 +1,4 @@
-Mean Central England Temperature 1659 to 2024
+Mean Central England Temperature 1659 to 2026
 Units: Degrees Celsius
 Notes:
 1) seasonal values are calculated from the monthly data by
@@ -373,4 +373,6 @@ Notes:
   2021   4.50   8.09  16.47  11.74  10.35
   2022   5.99  10.13  17.30  12.16  11.18
   2023   5.02   9.46  16.51  12.19  11.13
-  2024   6.53  10.66  15.79 -99.90 -99.90
+  2024   6.53  10.66  15.79  10.90  10.96
+  2025   5.18  10.68  17.72  11.25  11.23
+  2026   6.07  10.72  18.50  11.28 -99.90
