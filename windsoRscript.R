@@ -1,5 +1,5 @@
 #---------------------------------------------------------------------------
-# script for R and data workshop, Windsor BSG Training Course, December 2025
+# script for R and data workshop, Windsor BSG Training Course, December 2026
 # John Wainwright  (john.wainwright@durham.ac.uk)
 #---------------------------------------------------------------------------
 #
@@ -7,7 +7,7 @@
 #  located on *your* computer so you will need to change the path below
 #Note that R always uses forward slashes (/) to show the path, whereas on
 #  Windows the default is a backslash (\)
-setwd ("c:/Path/To/This/Folder")
+setwd ("C:/Path/To/This/Folder")
 #Some would argue that setting the working directory in the script runs counter
 #  to the aims of reproducible science (because the absolute folder structure is
 #  unlikely to be the same on other machines.  The alternative approach is to add a 
@@ -21,7 +21,7 @@ setwd ("c:/Path/To/This/Folder")
 sink (paste0 ("./results/results", Sys.Date (), ".txt"))
 
 #Open the libraries we will use in the script
-#The require funtion tells R to try to load in the library package.  If it is 
+#The require function tells R to try to load in the library package.  If it is 
 #  not already installed on the system, this loading will fail and return a 
 #  FALSE value.  So the if statement tells R that if this occurs, it should 
 #  install the library from CRAN and then load it using the library function.
@@ -43,7 +43,7 @@ if (!require (grid)){
 }
 
 #Read in the Durham Weather data file
-durhamData <- read.csv ("./data/DurhamWeather1850_2025.csv",
+durhamData <- read.csv ("./data/DurhamWeather1850_2026.csv",
                         header = TRUE)
 #check the top of the dataset looks OK
 head (durhamData)
@@ -64,7 +64,11 @@ durhamData <- durhamData %>%
 #use ggplot to check the data
 ggplot (data = durhamData) +
   geom_line (aes (x = date, y = Tmax))
-#add your own plots here for the Tmin and rainfall data series:
+#repeat for the Tmin and rainfall data series:
+ggplot (data = durhamData) +
+  geom_line (aes (x = date, y = Tmin))
+ggplot (data = durhamData) +
+  geom_line (aes (x = date, y = rainfall))
 
 
 #calculate annual statistics
@@ -86,9 +90,9 @@ ggplot (data = durhamAnnual) +
 
 tail (durhamData)
 
-#filter out the 2025 data to stop the odd values at the end
+#filter out the 2026 data to stop the odd values at the end
 durhamAnnual <- durhamData %>%
-  filter (year < 2025) %>%
+  filter (year < 2026) %>%
   group_by (year) %>%
   summarize (Tmax = mean (Tmax, na.rm = TRUE),
              Tmin = mean (Tmin, na.rm = TRUE),
@@ -134,7 +138,7 @@ EWP <- read.table ("./data/HadEWP_monthly_totals.txt",
 #Let's join these data together with the Durham data
 combinedData <- CET %>%
   left_join (EWP, by = c ("Year")) %>%
-  filter (Year < 2023) %>%
+  filter (Year < 2026) %>%
   mutate (temperature = Annual.x,
           precipitation = Annual.y) %>%
   select (c (Year, temperature, precipitation)) %>%
@@ -201,20 +205,10 @@ temperatureModel1 <- lm (data = combinedData,
                          Tmean ~ temperature)
 summary (temperatureModel1)
 
-#Refit the model with no intercept
-temperatureModel2 <- lm (data = combinedData,
-                         Tmean ~ 0 + temperature)
-summary (temperatureModel2)
-
 #And for precipitation
 precipitationModel1 <- lm (data = combinedData,
                            rainfall ~ precipitation)
 summary (precipitationModel1)
-
-#Refit the model with no intercept
-precipitationModel2 <- lm (data = combinedData,
-                         rainfall ~ 0 + precipitation)
-summary (precipitationModel2)
 
 #Retrodiction of the Durham data
 temperature_CE <- data.frame (temperature = combinedData$temperature)
@@ -293,7 +287,7 @@ ggsave ("./images/DurhamClimateComparisons.jpg",
 
 #Climate change?  Looking at 30-year intervals
 dateRanges <- c ("1850-1879", "1880-1909", "1910-1939",
-                 "1939-1969", "1970-1999", "2000-2024")
+                 "1939-1969", "1970-1999", "2000-2025")
 durham30YearBlocks <- durhamAnnual %>%
   mutate (thirty_year = as.factor (dateRanges [trunc ((year - 1850) / 
                                                         30, 0) + 1]))
