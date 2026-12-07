@@ -45,6 +45,9 @@ if (!require (grid)){
 #Read in the Durham Weather data file
 durhamData <- read.csv ("./data/DurhamWeather1850_2026.csv",
                         header = TRUE)
+#The following will read the data directly from the github site
+#durhamData <- read.csv ("https://raw.githubusercontent.com/john-wainwright/RAndData/refs/heads/main/DurhamWeather1850_2026.csv",
+#                        header = TRUE)
 #check the top of the dataset looks OK
 head (durhamData)
 #output some simple stats
@@ -134,6 +137,18 @@ EWP <- read.table ("./data/HadEWP_monthly_totals.txt",
                    header = TRUE,
                    skip = 5,
                    na.strings = c ("NA", "-99.9"))
+#Versions to read directly from the Github site
+#CET <- read.table ("https://raw.githubusercontent.com/john-wainwright/RAndData/refs/heads/main/meantemp_seasonal_totals.txt",
+#                   sep = "",
+#                   header = TRUE,
+#                   skip = 9,
+#                   na.strings = c ("NA", "-99.9"))
+
+#EWP <- read.table ("https://raw.githubusercontent.com/john-wainwright/RAndData/refs/heads/main/HadEWP_monthly_totals.txt",
+#                   sep = "",
+#                   header = TRUE,
+#                   skip = 5,
+#                   na.strings = c ("NA", "-99.9"))
 
 #Let's join these data together with the Durham data
 combinedData <- CET %>%
@@ -212,13 +227,13 @@ summary (precipitationModel1)
 
 #Retrodiction of the Durham data
 temperature_CE <- data.frame (temperature = combinedData$temperature)
-predTemperatureDurham <- predict (temperatureModel2, 
+predTemperatureDurham <- predict (temperatureModel1, 
                                   temperature_CE, 
                                   se.fit = TRUE)
 
 precipitation_EW <- data.frame (precipitation =
                                 combinedData$precipitation)
-predPrecipitationDurham <- predict (precipitationModel2,
+predPrecipitationDurham <- predict (precipitationModel1,
                                     precipitation_EW, 
                                     se.fit = TRUE)
 
