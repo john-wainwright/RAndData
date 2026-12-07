@@ -1,5 +1,5 @@
 ## If using RStudio:
-Make sure the folder with the windsoRscript.R file contains three folders: data, images and results
+Make sure the folder on your computer with the windsoRscript.R file contains three subfolders: data, images and results
 The data folder should contain your input files (DurhamWeather1850_2026.csv, meantemp_seasonal_totals.txt [copied from https://www.metoffice.gov.uk/hadobs/hadcet/] and HadEWP_monthly_totals.txt [copied from https://www.metoffice.gov.uk/hadobs/hadukp/])
 
 ## If using Colab:
